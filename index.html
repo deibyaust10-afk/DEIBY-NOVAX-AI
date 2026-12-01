@@ -1,13 +1,57 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07110d"><title>Deiby NOVAX AI</title><style>
-*{box-sizing:border-box}body{margin:0;background:#07110d;color:#e9fff4;font:16px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:720px;margin:auto;padding:20px}.header{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.logo{width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#0e3c29,#0a1d17);border:1px solid #24e28a;display:grid;place-items:center;font-size:28px;font-weight:900;color:#45ff9d}.sub{color:#91a99d;font-size:13px}.card{background:#0c1c14;border:1px solid #1b3828;border-radius:16px;padding:16px;margin:14px 0}.title{font-weight:750;font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:13px;color:#9eb7a8;margin-bottom:6px}.field input,.field select{width:100%;background:#07120c;border:1px solid #284636;color:#effff5;padding:12px;border-radius:10px;font-size:16px}.btn{width:100%;border:0;border-radius:12px;padding:14px;background:#23d77f;color:#062014;font-weight:800;font-size:16px;margin-top:12px}.result{font-size:18px;font-weight:800;margin:8px 0}.green{color:#55f5a2}.yellow{color:#ffce5c}.red{color:#ff8585}small{color:#90a89b;line-height:1.45;display:block}.preview{max-width:100%;border-radius:12px;margin-top:10px;display:none}footer{padding:14px;color:#81988b;font-size:12px;text-align:center}
-</style></head><body><main><div class="header"><div class="logo">N</div><div><div class="title">Deiby NOVAX AI</div><div class="sub">Analizador de escenarios · v2.0</div></div></div>
-<div class="card"><div class="title">📊 Analiza un escenario</div><p class="sub">Completa los indicadores que tengas a mano. Esta herramienta ofrece una lectura educativa, no señales garantizadas.</p>
-<div class="grid"><div class="field"><label>RSI (0–100)</label><input id="rsi" type="number" min="0" max="100" placeholder="Ej. 52"></div><div class="field"><label>MACD</label><select id="macd"><option value="neutral">Neutral / no sé</option><option value="bull">Cruce alcista</option><option value="bear">Cruce bajista</option></select></div><div class="field"><label>Precio vs EMA</label><select id="ema"><option value="neutral">Neutral / no sé</option><option value="above">Sobre EMA</option><option value="below">Bajo EMA</option></select></div><div class="field"><label>Mercado</label><select id="market"><option value="range">Lateral</option><option value="up">Tendencia alcista</option><option value="down">Tendencia bajista</option><option value="volatile">Volátil</option></select></div></div><button class="btn" onclick="analyze()">Analizar escenario</button><div id="result" class="card" style="display:none;margin-top:14px"></div></div>
-<div class="card"><div class="title">🖼️ Referencia de gráfico</div><p class="sub">Puedes seleccionar una captura para verla aquí; esta versión no interpreta automáticamente la imagen.</p><input type="file" accept="image/*" onchange="preview(event)"><img id="img" class="preview" alt="Vista previa del gráfico"></div>
-<div class="card"><div class="title">🛡️ Gestión de riesgo</div><div class="grid"><div class="field"><label>Saldo ($)</label><input id="balance" type="number" placeholder="100"></div><div class="field"><label>Riesgo (%)</label><input id="risk" type="number" value="1" min="0" max="100"></div></div><button class="btn" onclick="riskCalc()">Calcular riesgo sugerido</button><div id="riskout" class="sub" style="margin-top:10px"></div></div>
-<footer>Herramienta educativa. No garantiza resultados ni sustituye asesoría financiera. Evita operar dinero que no puedas perder.</footer></main>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>DEIBY NOVAX AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--card:#101f32;--blue:#31b8ff;--text:#e9f3ff;--muted:#90a9c4;--green:#42d6a0;--red:#ff6179}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#122844,var(--bg) 55%);font-family:system-ui,Arial;color:var(--text)}
+main{max-width:720px;margin:auto;padding:20px}.brand{display:flex;align-items:center;gap:12px;margin:10px 0 24px}.logo{width:54px;height:54px;border:1px solid #2b9be5;border-radius:16px;display:grid;place-items:center;color:var(--blue);font-weight:900;font-size:23px;box-shadow:0 0 20px #1686ca30}
+h1{font-size:21px;margin:0;letter-spacing:1px}small{color:var(--muted)}.card{background:linear-gradient(140deg,#14283f,#0d1a2b);border:1px solid #203b58;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 8px 24px #0002}
+h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0a1727;border-radius:14px;padding:14px}.metric b{display:block;font-size:18px;color:var(--blue);margin-top:5px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid #2a4563;background:#091626;color:var(--text);font-size:16px}button{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(90deg,#0788d5,#25baff);color:#001425;font-weight:800;font-size:15px;width:100%;margin-top:12px}
+.result{padding:14px;border-radius:13px;background:#091626;margin-top:12px;min-height:50px;line-height:1.5}.note{font-size:12px;color:var(--muted);line-height:1.5}.tag{display:inline-block;border:1px solid #255074;color:#70cbff;border-radius:999px;padding:5px 9px;font-size:12px;margin:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><div class="logo">N</div><div><h1>DEIBY NOVAX AI</h1><small>SMART TRADING ANALYZER · V1.0</small></div></div>
+<div class="card"><h2>Panel de análisis</h2><div class="grid">
+<div class="metric">Modo<b>Educativo</b></div><div class="metric">Herramientas<b>RSI · EMA · MACD</b></div></div>
+<p><span class="tag">Análisis técnico</span><span class="tag">Gestión de riesgo</span><span class="tag">Sin ejecución automática</span></p></div>
+<div class="card"><h2>Analizador de escenarios</h2>
+<label>Activo / par</label><input id="asset" placeholder="Ej. EUR/USD, BTC/USD">
+<label>Dirección observada</label><select id="trend"><option value="alcista">Alcista</option><option value="bajista">Bajista</option><option value="lateral">Lateral / sin tendencia clara</option></select>
+<label>RSI (0–100, opcional)</label><input id="rsi" type="number" min="0" max="100" placeholder="Ej. 54">
+<label>Precio sobre EMA</label><select id="ema"><option value="arriba">Sobre EMA</option><option value="abajo">Bajo EMA</option><option value="cerca">Cerca / cruzando EMA</option><option value="na">No sé</option></select>
+<label>Notas del gráfico</label><textarea id="notes" rows="3" placeholder="Ej. soporte, resistencia, vela de rechazo..."></textarea>
+<button onclick="analyze()">Analizar escenario</button><div id="result" class="result">Completa los datos y toca Analizar escenario.</div></div>
+<div class="card"><h2>Gestión de riesgo</h2><div class="grid"><div><label>Capital ($)</label><input id="capital" type="number" placeholder="100"></div><div><label>Riesgo por operación (%)</label><input id="risk" type="number" value="1" min="0" max="100"></div></div><button onclick="calcRisk()">Calcular límite de riesgo</button><div id="riskResult" class="result">Tu resultado aparecerá aquí.</div></div>
+<p class="note">Herramienta educativa: este análisis no garantiza resultados ni es una señal financiera. Evita operar dinero que no puedas permitirte perder; las opciones binarias y el trading implican alto riesgo.</p>
+</main>
 <script>
-function analyze(){let r=Number(document.getElementById('rsi').value),m=document.getElementById('macd').value,e=document.getElementById('ema').value,k=document.getElementById('market').value;let score=0,notes=[];if(Number.isFinite(r)&&document.getElementById('rsi').value!==''){if(r<30){score++;notes.push('RSI en zona baja (<30), posible sobreventa; requiere confirmación.')}else if(r>70){score--;notes.push('RSI en zona alta (>70), posible sobrecompra; requiere confirmación.')}else notes.push('RSI en zona media.')}if(m==='bull'){score++;notes.push('MACD marcado alcista.')}if(m==='bear'){score--;notes.push('MACD marcado bajista.')}if(e==='above'){score++;notes.push('Precio sobre EMA.')}if(e==='below'){score--;notes.push('Precio bajo EMA.')}if(k==='up'){score++;notes.push('Contexto de tendencia alcista.')}if(k==='down'){score--;notes.push('Contexto de tendencia bajista.')}if(k==='volatile'){notes.push('Volatilidad elevada: cautela y esperar.')}let label='Señales mixtas / esperar confirmación',cls='yellow';if(k==='volatile'){label='Volatilidad elevada — mejor cautela';cls='yellow'}else if(score>=2){label='Sesgo alcista (no es señal de entrada)';cls='green'}else if(score<=-2){label='Sesgo bajista (no es señal de entrada)';cls='red'}let box=document.getElementById('result');box.style.display='block';box.innerHTML='<div class="'+cls+' result">'+label+'</div><ul>'+notes.map(x=>'<li>'+x+'</li>').join('')+'</ul><small>Lectura simplificada de indicadores. No predice resultados ni determina una entrada.</small>'}
-function riskCalc(){let b=Number(document.getElementById('balance').value),p=Number(document.getElementById('risk').value);let out=document.getElementById('riskout');if(!b||b<=0||p<0||p>100){out.textContent='Introduce saldo positivo y un riesgo entre 0 y 100%.';return}out.textContent='Monto correspondiente al '+p+'% del saldo: $'+(b*p/100).toFixed(2)+'. No significa que sea recomendable arriesgarlo.'}
-function preview(e){let f=e.target.files[0];if(!f)return;let img=document.getElementById('img');img.src=URL.createObjectURL(f);img.style.display='block'}
-</script></body></html>
+function analyze(){
+ const asset=document.getElementById('asset').value.trim()||'Activo no indicado';
+ const trend=document.getElementById('trend').value;
+ const rsi=document.getElementById('rsi').value;
+ const ema=document.getElementById('ema').value;
+ let flags=[];
+ if(rsi!==''&&Number(rsi)>=70)flags.push('RSI en zona alta (posible sobrecompra).');
+ if(rsi!==''&&Number(rsi)<=30)flags.push('RSI en zona baja (posible sobreventa).');
+ if(ema==='arriba'&&trend==='alcista')flags.push('Precio sobre EMA y tendencia alcista: contexto favorable, pero confirma estructura y volumen.');
+ if(ema==='abajo'&&trend==='bajista')flags.push('Precio bajo EMA y tendencia bajista: contexto bajista, confirma antes de decidir.');
+ if(trend==='lateral')flags.push('Mercado lateral: cuidado con señales falsas y rupturas.');
+ if(!flags.length)flags.push('Los datos no muestran una confluencia clara. Espera confirmación adicional.');
+ const notes=document.getElementById('notes').value.trim();
+ document.getElementById('result').innerHTML='<strong>'+asset+'</strong><br>Lectura preliminar: <strong>'+trend+'</strong>.<br>'+flags.join('<br>')+(notes?'<br>Notas: '+notes.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])):'')+'<br><br><small>Esto no es una señal de compra o venta ni predice el resultado.</small>';
+}
+function calcRisk(){
+ const c=Number(document.getElementById('capital').value),p=Number(document.getElementById('risk').value);
+ if(!c||c<=0||p<0||p>100){document.getElementById('riskResult').textContent='Ingresa capital válido y riesgo entre 0 y 100%.';return}
+ const amount=c*p/100;
+ document.getElementById('riskResult').innerHTML='Capital: $'+c.toFixed(2)+'<br>Riesgo calculado: <strong>$'+amount.toFixed(2)+'</strong> ('+p+'%)<br><small>Esto es un límite ilustrativo de riesgo, no una recomendación de operación.</small>';
+}
+</script>
+</body></html>

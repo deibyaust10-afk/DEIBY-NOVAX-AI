@@ -1,8 +1,11 @@
-# Deiby NOVAX AI 2.0 — Android starter
+# DEIBY NOVAX AI
 
-## Build APK with GitHub Actions
-1. Upload the contents of this ZIP to the root of your GitHub repository (include `.github/workflows`).
-2. GitHub Actions runs on push and produces a debug APK artifact.
-3. Download the `Deiby-NOVAX-AI-debug-apk` artifact from the workflow run.
+Starter Android app (Capacitor) with a Spanish trading-analysis dashboard and basic risk calculator.
 
-This is an educational indicator helper. It does not connect to IQ Option, fetch live market data, or provide guaranteed trade signals.
+## Build Android APK
+1. Upload the files in this project to a GitHub repository (including `.github/workflows/android.yml`).
+2. Open the repository's Actions tab.
+3. Run **Build Android APK** using **Run workflow**.
+4. When complete, download the `deiby-novax-ai-apk` artifact.
+
+The app provides educational analysis only. It does not connect to a broker or issue guaranteed signals.

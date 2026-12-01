@@ -1,9 +1,14 @@
 {
   "name": "deiby-novax-ai",
-  "version": "2.0.0",
-  "private": true,
-  "description": "Deiby NOVAX AI trading chart analysis companion",
-  "scripts": {"build": "echo 'Web assets ready in web/'", "android:init": "cap add android", "android:sync": "cap sync android"},
-  "dependencies": {"@capacitor/android": "^7.4.0", "@capacitor/core": "^7.4.0"},
-  "devDependencies": {"@capacitor/cli": "^7.4.0"}
+  "version": "1.0.0",
+  "description": "Deiby NOVAX AI trading analysis helper",
+  "scripts": {
+    "build": "echo Static web app ready"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
 }
