@@ -1,0 +1,6 @@
+{
+  "appId": "com.deiby.novaxai",
+  "appName": "Deiby NOVAX AI",
+  "webDir": "web",
+  "bundledWebRuntime": false
+}
